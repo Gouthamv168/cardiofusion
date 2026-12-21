@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Data and model artefacts (never commit datasets or weights)
+data/
+datasets/
+checkpoints/
+outputs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Local / secrets
+.env
+*.local
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

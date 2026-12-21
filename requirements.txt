@@ -1,0 +1,6 @@
+# CardioFusion reimplementation dependencies.
+# For GPU builds, install the matching torch/torchvision wheels for your
+# CUDA version from https://pytorch.org/get-started/locally/ first.
+torch>=2.0
+torchvision>=0.15
+Pillow>=9.0

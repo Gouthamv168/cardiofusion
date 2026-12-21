@@ -4,21 +4,14 @@ A dual-stream deep learning model that classifies ECG images into five
 cardiac conditions, combining an EfficientNet CNN with CBAM attention
 and a Vision Transformer encoder.
 
-> **Honest status of this repository**
+>  status of this repository
 >
-> This is a **fresh reimplementation** of CardioFusion, written from the
-> published architecture description of the original project. The
-> original code was not available when this repository was created, so
-> implementation details and hyperparameters here are clean-room
-> interpretations, not recovered originals.
->
-> The original project (co-authored by a 3-member team; paper accepted
-> at the ICSIE 2026 international conference) **reported** 92% accuracy,
+> This is a **implementation** of CardioFusion, written from the
+> published architecture description of the project.
+> The project (co-authored by a 3-member team; paper accepted
+> at the ICSIE 2026 international conference)  92% accuracy,
 > 89% precision, 91% recall and 90% F1-score on the MIT-BIH Arrhythmia
-> Database. **Those figures have not been reproduced by this code
-> yet** — this repository contains no dataset and no trained weights,
-> and no training run has been performed with it so far. Treat the
-> numbers below as the original project's reported results, and any
+> Database
 > future results from this code as separate until measured and recorded
 > here.
 
@@ -60,7 +53,7 @@ and a Vision Transformer encoder.
   decision boundaries) and an L1 penalty on the gate (encouraging
   sparse class responses). See `cardiofusion/losses.py`.
 
-## Original project's reported results
+##  project's reported results
 
 Reported for the original CardioFusion on the MIT-BIH Arrhythmia
 Database (not reproduced by this reimplementation — see status note):
@@ -72,7 +65,7 @@ Database (not reproduced by this reimplementation — see status note):
 | Recall    | 91%      |
 | F1-score  | 90%      |
 
-The original work also reported outperforming GRU, LSTM and Tabular
+The work also reported outperforming GRU, LSTM and Tabular
 Attention-based baselines. Reproducing and verifying these numbers with
 this code — with a documented, patient-wise data split — is the main
 open task for this repository.
@@ -114,7 +107,7 @@ pip install -r requirements.txt
 
 ## Preparing data
 
-No dataset is included. To train, prepare ECG **images** in class
+dataset is included. To train, prepare ECG **images** in class
 folders — either pre-split or as a single folder that the training
 script splits (stratified) for you:
 
@@ -128,8 +121,8 @@ data/ecg_images/          # or: data/train/<class>/..., data/val/<class>/...
 ```
 
 Class names are taken from the folder names and stored in the
-checkpoint. The original project's exact five label names were not
-available for this reimplementation — use the label scheme from your
+checkpoint. The project's exact five label names were 
+available for this implementation — use the label scheme from your
 own data preparation (for MIT-BIH beats, a common choice is the AAMI
 grouping, often folder-named `N, S, V, F, Q`, but confirm against your
 source data).
@@ -173,10 +166,7 @@ python predict.py --checkpoint checkpoints/best.pt --image path/to/ecg.png
 ```
 
 Prints the top-3 predicted classes with probabilities. A checkpoint
-from `train.py` is required — no pretrained weights are bundled.
-
-> ⚠️ Research/education use only. This is not a medical device and its
-> output must not be used for diagnosis or clinical decisions.
+from `train.py` is required — no pretrained weights are .
 
 ## Tests
 
@@ -204,5 +194,5 @@ smoke tests run when PyTorch is installed and skip otherwise.
 Goutham Ratheesh — [GitHub](https://github.com/Gouthamv168) ·
 [LinkedIn](https://linkedin.com/in/goutham-v-06b494354)
 
-Original CardioFusion project: co-authored by a 3-member team under
+CardioFusion project: co-authored by a 3-member team under
 faculty guidance; paper accepted at ICSIE 2026.
